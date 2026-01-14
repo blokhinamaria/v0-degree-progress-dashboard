@@ -110,19 +110,19 @@ Pre-populated categories only (no courses). Add courses as needed.
 ## How to Add New Data
 
 ### Add a Degree Program
-```sql
+\`\`\`sql
 INSERT INTO degree_programs (name, code, total_credits)
 VALUES ('Bachelor of Science - Engineering', 'BS-ENG', 130);
-```
+\`\`\`
 
 ### Add a Catalog Year
-```sql
+\`\`\`sql
 INSERT INTO catalog_years (year, degree_program_id, description)
 VALUES (2024, (SELECT id FROM degree_programs WHERE code = 'BS-ENG'), 'Academic Year 2024-2025');
-```
+\`\`\`
 
 ### Link Category to Degree
-```sql
+\`\`\`sql
 INSERT INTO category_requirements (degree_program_id, category_id, category_type, min_credits_required)
 VALUES (
   (SELECT id FROM degree_programs WHERE code = 'BS-ENG'),
@@ -130,14 +130,14 @@ VALUES (
   'degree',
   18
 );
-```
+\`\`\`
 
 ### Add Courses
 Use the admin panel UI or SQL:
-```sql
+\`\`\`sql
 INSERT INTO courses (code, title, credits, catalog_year_id)
 VALUES ('CS101', 'Intro to CS', 3, (SELECT id FROM catalog_years WHERE year = 2023));
-```
+\`\`\`
 
 ---
 
