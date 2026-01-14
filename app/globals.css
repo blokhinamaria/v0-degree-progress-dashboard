@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light neo-brutalist design with expanded color palette for course status differentiation */
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+
+  /* Expanded palette: subtle layering and visual depth */
+  --surface: oklch(0.96 0 0);
+  --surface-secondary: oklch(0.93 0 0);
+  --surface-tertiary: oklch(0.88 0 0);
+  --surface-inverse: oklch(0.12 0 0);
+
+  /* Status colors: completed (green), partially completed (amber), incomplete (slate) */
+  --completed: oklch(0.72 0.15 142);
+  --completed-subtle: oklch(0.92 0.05 142);
+  --partially-completed: oklch(0.82 0.15 80);
+  --partially-completed-subtle: oklch(0.96 0.08 80);
+  --incomplete: oklch(0.82 0.05 240);
+  --incomplete-subtle: oklch(0.96 0.03 240);
+
+  /* Accent color updated to dark teal for better light aesthetic */
+  --accent: oklch(0.65 0.15 240);
+  --accent-subtle: oklch(0.92 0.04 240);
+
+  --muted: oklch(0.85 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --border: oklch(0.85 0 0);
+  --input: oklch(1 0 0);
+  --ring: oklch(0.65 0.15 240);
+  --chart-1: 220 90% 56%;
+  --chart-2: oklch(0.3 0 0);
+  --chart-3: oklch(0.6 0 0);
+  --chart-4: oklch(0.4 0 0);
+  --chart-5: oklch(0.5 0 0);
+  --radius: 0rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: 220 90% 56%;
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.15 0 0);
+  --sidebar-ring: oklch(0 0 0);
+}
+
+.dark {
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --surface: oklch(0.2 0 0);
+  --surface-secondary: oklch(0.25 0 0);
+  --surface-tertiary: oklch(0.35 0 0);
+  --surface-inverse: oklch(0.95 0 0);
+  --completed: oklch(0.72 0.15 142);
+  --partially-completed: oklch(0.82 0.15 80);
+  --incomplete: oklch(0.82 0.05 240);
+  --accent: oklch(0.72 0.15 240);
+  --accent-subtle: oklch(0.25 0.05 240);
+  --muted: oklch(0.35 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --border: oklch(0.28 0 0);
+  --input: oklch(0.18 0 0);
+  --ring: oklch(0.72 0.15 240);
+  --chart-1: 220 90% 56%;
+  --chart-2: oklch(0.8 0 0);
+  --chart-3: oklch(0.6 0 0);
+  --chart-4: oklch(0.7 0 0);
+  --chart-5: oklch(0.5 0 0);
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: oklch(0.1 0 0);
+  --sidebar-accent: 220 90% 56%;
+  --sidebar-accent-foreground: oklch(0.1 0 0);
+  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-ring: oklch(1 0 0);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-completed: var(--completed);
+  --color-completed-subtle: var(--completed-subtle);
+  --color-partially-completed: var(--partially-completed);
+  --color-partially-completed-subtle: var(--partially-completed-subtle);
+  --color-incomplete: var(--incomplete);
+  --color-incomplete-subtle: var(--incomplete-subtle);
+  --color-accent: var(--accent);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 0px);
+  --radius-md: calc(var(--radius) - 0px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Neo brutalist specific styles */
+@layer components {
+  .neo-border {
+    @apply border-2 border-foreground;
+  }
+
+  .neo-button {
+    @apply px-6 py-3 border-2 border-foreground bg-foreground text-background font-bold uppercase tracking-wider hover:bg-background hover:text-foreground transition-colors;
+  }
+
+  .neo-button-outline {
+    @apply px-6 py-3 border-2 border-foreground bg-background text-foreground font-bold uppercase tracking-wider hover:bg-foreground hover:text-background transition-colors;
+  }
+
+  .neo-input {
+    @apply w-full px-4 py-3 border-2 border-foreground bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent;
+  }
+
+  .neo-card {
+    @apply border-2 border-foreground bg-card p-6;
+  }
+}
